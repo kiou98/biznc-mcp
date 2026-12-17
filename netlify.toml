@@ -1,0 +1,29 @@
+# =============================================================================
+# mcp.biznc.nc — MCP public BizNC, lecture seule (site Netlify distinct).
+# Base directory du site Netlify : `mcp`.
+# Variables à définir sur le site : SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY
+# (la clé publique, jamais la clé maître) et MCP_PUBLIC_TOKEN (valeur renvoyée
+# par SELECT public.mcp_public_new_token(); voir sql/mcp_public.sql).
+# =============================================================================
+
+[build]
+  publish = "public"
+  command = "npm ci"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# La page de présentation vit sur biznc.nc (même en-tête, même pied de page).
+[[redirects]]
+  from = "/"
+  to = "https://biznc.nc/mcp.html"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

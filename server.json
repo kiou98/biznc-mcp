@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "nc.biznc/biznc",
+  "title": "BizNC",
+  "description": "Économie de Nouvelle-Calédonie : sociétés (RIDET), emploi, appels d'offres, agenda, observatoire.",
+  "version": "1.2.2",
+  "websiteUrl": "https://biznc.nc/mcp.html",
+  "repository": {
+    "url": "https://github.com/kiou98/biznc-mcp",
+    "source": "github",
+    "id": "1501230279"
+  },
+  "icons": [
+    {
+      "src": "https://biznc.nc/BizNC.favicon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://biznc.nc/BizNC.favicon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.biznc.nc/mcp"
+    }
+  ]
+}
