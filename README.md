@@ -2,11 +2,11 @@
 
 [![mcptry](https://mcptry.com/badge/nc.biznc/biznc)](https://mcptry.com/servers/nc.biznc/biznc)
 
-Official public **Model Context Protocol (MCP)** server for [BizNC](https://biznc.nc/) — free, read-only, no-account access to New Caledonia's public business data (in French): 65,000+ RIDET company records, job offers, public tenders and awarded contracts, news, legal notices, official acts, business events, practical tools, and monthly economic observatory indicators.
+Official public **Model Context Protocol (MCP)** server for [BizNC](https://biznc.nc/) — free access to New Caledonia's public business data (in French), with no account needed: 65,000+ RIDET company records, job offers, public tenders and awarded contracts, news, legal notices, official acts, business events, practical tools, and monthly economic observatory indicators. With a [BizNC Pro](https://pro.biznc.nc/) account, optional `biznc_pro_*` tools also let your assistant read and update your own workspace.
 
-Serveur **MCP** public officiel de [BizNC](https://biznc.nc/) — accès gratuit, sans compte et en lecture seule aux données économiques publiques de la Nouvelle-Calédonie : sociétés (RIDET), offres d'emploi, appels d'offres et marchés attribués, actualités, annonces légales, actes officiels, agenda, outils pratiques et observatoire économique.
+Serveur **MCP** public officiel de [BizNC](https://biznc.nc/) — accès gratuit et sans compte aux données économiques publiques de la Nouvelle-Calédonie : sociétés (RIDET), offres d'emploi, appels d'offres et marchés attribués, actualités, annonces légales, actes officiels, agenda, outils pratiques et observatoire économique. Avec un compte [BizNC Pro](https://pro.biznc.nc/), les outils facultatifs `biznc_pro_*` permettent aussi à l'assistant de lire et de compléter votre espace de travail.
 
-- **Endpoint (Streamable HTTP, no auth):** `https://mcp.biznc.nc/mcp`
+- **Endpoint (Streamable HTTP):** `https://mcp.biznc.nc/mcp`
 - **Documentation & setup guide:** https://biznc.nc/mcp.html
 - **MCP Registry:** `nc.biznc/biznc`
 - **Privacy policy:** https://biznc.nc/confidentialite.html
@@ -15,7 +15,7 @@ Serveur **MCP** public officiel de [BizNC](https://biznc.nc/) — accès gratuit
 
 ## Quick setup
 
-Add `https://mcp.biznc.nc/mcp` as a remote MCP server (no authentication):
+Add `https://mcp.biznc.nc/mcp` as a remote MCP server. Public tools need no authentication; your client asks you to sign in only when a `biznc_pro_*` tool is used:
 
 - **Claude / Claude Desktop / Le Chat (Mistral) / ChatGPT (Business, Enterprise, Edu):** add a custom connector with URL `https://mcp.biznc.nc/mcp` (see [biznc.nc/mcp.html](https://biznc.nc/mcp.html)).
 - **Claude Code:**
@@ -33,7 +33,7 @@ Add `https://mcp.biznc.nc/mcp` as a remote MCP server (no authentication):
   }
   ```
 
-## Tools (read-only)
+## Public tools (read-only, no account)
 
 | Tool | Description |
 | --- | --- |
@@ -46,6 +46,23 @@ Add `https://mcp.biznc.nc/mcp` as a remote MCP server (no authentication):
 | `biznc_agenda` | Upcoming business events (trade fairs, workshops, meetings). |
 | `biznc_outils_pratiques` | BizNC practical tools (TGC tax, salaries, leave, calendar, templates). |
 | `biznc_observatoire` | Monthly economic observatory indicators (start with `vue-ensemble`). |
+
+## BizNC Pro tools (sign-in required)
+
+These 10 tools act on the signed-in user's own BizNC Pro workspace (free Solo plan available). Sign-in uses OAuth 2.1 with PKCE on `pro.biznc.nc`; you choose read-only or read and write access, access lasts 90 days, and you can revoke it at any time from the account menu (« Assistants connectés »). Assistants are instructed to write only on your request or with your agreement.
+
+| Tool | Access | Description |
+| --- | --- | --- |
+| `biznc_pro_espace` | Read | Workspace overview: teams, projects, teammates, recent cards and modules. |
+| `biznc_pro_lister` | Read | Search or list saved modules, tender files, companies, people, projects, links and chats. |
+| `biznc_pro_ouvrir` | Read | Open one card or module with its fields, rows, comments and messages. |
+| `biznc_pro_annuaire` | Read | Look up a New Caledonia company from the workspace. |
+| `biznc_pro_garder` | Write | Save chosen BizNC results in the right place (prospects, applications, agenda, regulatory watch, tender file). |
+| `biznc_pro_creer_equipe` | Write | Create a team to share cards and modules. |
+| `biznc_pro_enregistrer_carte` | Write | Create or update a card or module; only the fields sent are changed. |
+| `biznc_pro_ajouter_ligne` | Write | Add a row to a module, kanban or list, send a team chat message, or post a comment. |
+| `biznc_pro_modifier_ligne` | Write | Update a row of a module, kanban or list; only the fields sent are changed. |
+| `biznc_pro_initialiser` | Write | Set up a whole workspace in one call (team, projects, contacts, modules). |
 
 ## Prompts
 
@@ -60,6 +77,11 @@ Add `https://mcp.biznc.nc/mcp` as a remote MCP server (no authentication):
 
 ## Limits & attribution
 
-- Read-only, no authentication, no personal data stored.
-- 60 requests/min per IP, 20 results per page (use `next_offset` to paginate), 12-month window on dated items.
+- Public tools: read-only, no authentication. BizNC Pro tools: sign-in required, and write access only if you grant it.
+- Calls are logged for usage limits and statistics (tool name, search words, assistant type, hashed IP address) and erased after 400 days; see the [privacy policy](https://biznc.nc/confidentialite.html).
+- Public tools: 60 requests/min per IP, 20 results per page (use `next_offset` to paginate), 12-month window on dated items.
 - Every response includes `generated_at`, `published_at`, `source_url`, and `biznc_url`. Please cite **BizNC** and keep links to the original sources.
+
+## About this repository
+
+The hosted server runs version 1.4.0. The source code in this repository is version 1.2.2, which covers the public read-only tools; the BizNC Pro tools are not part of it.
