@@ -1,6 +1,7 @@
 # BizNC MCP
 
 [![mcptry](https://mcptry.com/badge/nc.biznc/biznc)](https://mcptry.com/servers/nc.biznc/biznc)
+[![M8ven Score](https://m8ven.ai/badge/mcp/kiou98-biznc-mcp-4fefqw?v=f6487d22945b6d3c60c9f1a0e3462409)](https://m8ven.ai/mcp/kiou98-biznc-mcp-4fefqw?s=readme)
 
 Official public **Model Context Protocol (MCP)** server for [BizNC](https://biznc.nc/) — free access to New Caledonia's public business data (in French), with no account needed: 65,000+ RIDET company records, job offers, public tenders and awarded contracts, news, legal notices, official acts, business events, practical tools, and monthly economic observatory indicators. With a [BizNC Pro](https://pro.biznc.nc/) account, optional `biznc_pro_*` tools also let your assistant read and update your own workspace.
 
