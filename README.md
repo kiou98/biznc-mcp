@@ -40,10 +40,11 @@ Add `https://mcp.biznc.nc/mcp` as a remote MCP server. Public tools need no auth
 | --- | --- |
 | `biznc_search` | Search across all BizNC public datasets (companies, jobs, tenders, awards, news, legal notices, official acts, events, training, guides, tools, directories). |
 | `biznc_facets` | Count matching results by type, sector, province, commune, contract type, and act type. |
-| `biznc_document` | Open a single result by its `key` (full company record, or summary and source link; news returns title, date, source, and link only). |
+| `biznc_document` | Open a single result by its `key` (full company record, tender with its lots and the same buyer's past contracts, or summary and source link; news returns title, date, source, and link only). |
 | `biznc_offres_emploi` | Open job offers in New Caledonia, newest first, with source link to apply. |
 | `biznc_societe` | Company record by RIDET number (6–7 digits) or name. |
-| `biznc_appels_offres` | Open public tenders and consultations, sorted by deadline. |
+| `biznc_appels_offres` | Open public tenders and consultations, lots included, sorted by deadline. Filters: `buyer`, `deadline_from`, `deadline_to`. |
+| `biznc_opportunites` | Business opportunities for a trade (`metier`) or a company (`ridet`): matching open tenders, contracts about to end, companies in liquidation, competitor news, new rules and aids. Each result says why it is listed and whether it is established or inferred. |
 | `biznc_agenda` | Upcoming business events (trade fairs, workshops, meetings). |
 | `biznc_outils_pratiques` | BizNC practical tools (TGC tax, salaries, leave, calendar, templates). |
 | `biznc_observatoire` | Monthly economic observatory indicators (start with `vue-ensemble`). |
@@ -67,7 +68,7 @@ These 10 tools act on the signed-in user's own BizNC Pro workspace (free Solo pl
 
 ## Prompts
 
-`emploi_pour_mon_profil`, `appels_offres_pour_mon_entreprise`, `prospects_pour_mes_services`, `veille_de_mon_secteur`, `tendances_economiques`, `veille_reglementaire`, `evenements_a_venir`.
+`emploi_pour_mon_profil`, `appels_offres_pour_mon_entreprise`, `veille_opportunites`, `prospects_pour_mes_services`, `veille_de_mon_secteur`, `tendances_economiques`, `veille_reglementaire`, `evenements_a_venir`.
 
 ## Example questions
 
@@ -79,10 +80,11 @@ These 10 tools act on the signed-in user's own BizNC Pro workspace (free Solo pl
 ## Limits & attribution
 
 - Public tools: read-only, no authentication. BizNC Pro tools: sign-in required, and write access only if you grant it.
-- Calls are logged for usage limits and statistics (tool name, search words, assistant type, hashed IP address) and erased after 400 days; see the [privacy policy](https://biznc.nc/confidentialite.html).
-- Public tools: 60 requests/min per IP, 20 results per page (use `next_offset` to paginate), 12-month window on dated items.
+- Calls are logged for usage limits and statistics (tool name, search words and filters, errors, assistant type, hashed IP address) and erased after 400 days; see the [privacy policy](https://biznc.nc/confidentialite.html).
+- Public tools: 60 requests/min per IP, 20 results per page (use `next_offset` to paginate), 12-month window on dated items (past contracts shown inside a tender record can be older).
+- Daily watch: pass `new_since` (a date, or the `next_since` value of the previous response, copied as is) to get only what entered BizNC since then; `short: true` returns a compact version.
 - Every response includes `generated_at`, `published_at`, `source_url`, and `biznc_url`. Please cite **BizNC** and keep links to the original sources.
 
 ## About this repository
 
-The hosted server runs version 1.4.0. The source code in this repository is version 1.2.2, which covers the public read-only tools; the BizNC Pro tools are not part of it.
+The hosted server runs version 1.5.0. The source code in this repository is version 1.2.2, which covers the public read-only tools; the BizNC Pro tools are not part of it.
